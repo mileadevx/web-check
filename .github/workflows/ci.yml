@@ -13,7 +13,7 @@ concurrency:
 jobs:
   changes:
     name: 🔎 Detect Changes
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       lockfile: ${{ steps.check.outputs.lockfile }}
     steps:
@@ -28,7 +28,7 @@ jobs:
 
   lint:
     name: 📝 Lint Code
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: 🛎️ Checkout Code
         uses: actions/checkout@v6
@@ -47,7 +47,7 @@ jobs:
 
   typecheck:
     name: 🧷 Type Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: 🛎️ Checkout Code
         uses: actions/checkout@v6
@@ -66,7 +66,7 @@ jobs:
 
   format:
     name: 🎨 Format Check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     steps:
       - name: 🛎️ Checkout Code
@@ -86,7 +86,7 @@ jobs:
 
   build:
     name: 🏗️ Build Application
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: 🛎️ Checkout Code
         uses: actions/checkout@v6
@@ -117,7 +117,7 @@ jobs:
 
   docker-smoke:
     name: 🐳 Docker Smoke Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     steps:
       - name: 🛎️ Checkout Code
