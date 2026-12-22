@@ -8,7 +8,7 @@ on:
     - cron: '30 3 * * 0' # At 03:30 on Sunday
 jobs:
   codeberg:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: lissy93/repo-mirror-action@v1.5.0
         with:
